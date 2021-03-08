@@ -77,18 +77,25 @@ Writing `1` to it enables this feature, and `0` disables it.
 Writing `1` to it enables this feature, and `0` disables it.
 
 ## Notes:  
-**[1]** By default, UClamp places the uclamp.{max, min, latency_sensitive} knobs in /dev/cpuctl.  
+**[1]**  
   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Since the knobs have the CFTYPE_NOT_ON_ROOT flag, and the relevant control groups aren't present,  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the knobs will not be created.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Therefore, as of the commit (sched/uclamp: Move all tunables to cpusets), all the relevant  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;knobs have been moved to the cpuset code.
+By default, UClamp places the uclamp.{max, min, latency_sensitive} knobs in /dev/cpuctl.  
+  
+Since the knobs have the CFTYPE_NOT_ON_ROOT flag, and the relevant control groups aren't present,  
+the knobs will not be created.  
+Therefore, as of the commit ([sched/uclamp: Move all tunables to cpusets](https://github.com/darkhz/uclamp/commit/4f93a7116fc4d71539af6b0aa9daa80c1bdb4304)), all the relevant  
+knobs have been moved to the cpuset code.
 
-**[2]** Link to the docs:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-min  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-max  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-min-rt-default
+**[2]**  
+  
+Link to the docs:  
+https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-min  
+https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-max  
+https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/sysctl/kernel.rst#sched-util-clamp-min-rt-default
 
-**[3]** This out-of-tree knob was added by me, because by default, uclamp boosts tasks if sched_util_clamp_min is non-zero.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Therefore, it will boost all tasks if sched_util_clamp_min is set to a non-zero value, which isn't appropriate.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I modified it to be manually adjustable for each cgroup, so that we can appropriately boost tasks as required.  
+**[3]**  
+  
+This out-of-tree knob was added in this commit ([sched/uclamp: Make uclamp_boosted() return proper boosted value](https://github.com/darkhz/uclamp/commit/037a9aed1652d2bf61693df8e8e172f0a8d3c13e))  
+because by default, uclamp boosts tasks if sched_util_clamp_min is non-zero.  
+Therefore, it will boost all tasks if sched_util_clamp_min is set to a non-zero value, which isn't appropriate.  
+I modified it to be manually adjustable for each cgroup, so that we can appropriately boost tasks as required.  
