@@ -17,7 +17,7 @@ or all the tasks in the system in general (listed in `/dev/cpuset/tasks`):
 	sched_util_clamp_max
 	sched_util_clamp_min_rt_default
 
-The **maximum possible values** these three knobs can accommodate is in the **range of [0-1024]**.
+The **possible values** these three knobs can accommodate is in the **range of [0-1024]**.
 
 ### sched_util_clamp_min:  
 This knob controls the minimum utilization a task can request.  
@@ -49,7 +49,7 @@ then effectively:
 
 # Cgroup-specific knobs
 
-Now, there are knobs for each cgroup in the cpusets as well (top-app/, foreground/, background/, etc).
+Now, there are knobs for **each cgroup** in the cpusets as well (`top-app/`, `foreground/`, `background/`, etc).  
 These knobs only influence the tasks in that cgroup.They are:
 	
 	uclamp.min
@@ -58,10 +58,10 @@ These knobs only influence the tasks in that cgroup.They are:
 	uclamp.boosted
 
 **uclamp.min** and **uclamp.max** have the same behaviours as sched_util_clamp_min and sched_util_clamp_max respectively.  
-The values that these knobs accommodate are **percentage values** (in the range 0-100), unlike the sched_util_clamp_{min, max}
+The possible values that these knobs accommodate are **percentage values** (in the range **0-100**), unlike the sched_util_clamp_{min, max}
 knobs.
 
-Also, writing **max** is synonymous to writing **'100'** to either of these knobs.
+Also, writing **max** is synonymous to writing **100** to either of these knobs.
 
 For example, writing:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`echo max > /dev/cpuset/top-app/uclamp.max`
