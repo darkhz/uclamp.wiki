@@ -65,10 +65,10 @@ knobs.
 Also, writing **max** is synonymous to writing **100** to either of these knobs.
 
 For example, writing:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`echo max > /dev/cpuset/top-app/uclamp.max`
+`echo max > /dev/cpuset/top-app/uclamp.max`
 
 is synonymous to writing:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`echo 100 > /dev/cpuset/top-app/uclamp.max`
+`echo 100 > /dev/cpuset/top-app/uclamp.max`
 
 **uclamp.latency_sensitive** is similar to SchedTune's **.prefer_idle** knob, where it specifies whether to allow tasks to use idle 
 cores as well.  
