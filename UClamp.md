@@ -17,7 +17,7 @@ or all the tasks in the system in general (listed in `/dev/cpuset/tasks`):
 	sched_util_clamp_max
 	sched_util_clamp_min_rt_default
 
-The **possible values** these three knobs can accommodate is in the **range of [0-1024]**.
+The **possible values** these three knobs can accommodate is in the **range of [0-1024]**.  
 
 ### sched_util_clamp_min:  
 This knob controls the minimum utilization a task can request.  
