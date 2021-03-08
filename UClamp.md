@@ -41,11 +41,12 @@ range constraint imposed by sched_util_clamp_min.
 
 For example,  
 If:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sched_util_clamp_min_rt_default = 800`, and  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sched_util_clamp_min = 600`
-
+  
+`sched_util_clamp_min_rt_default = 800`  
+`sched_util_clamp_min = 600`
+  
 then effectively:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sched_util_clamp_min_rt_default = 600`
+`sched_util_clamp_min_rt_default = 600`
 
 # Cgroup-specific knobs
 
