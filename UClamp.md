@@ -72,10 +72,10 @@ is synonymous to writing:
 
 **uclamp.latency_sensitive** is similar to SchedTune's **.prefer_idle** knob, where it specifies whether to allow tasks to use idle 
 cores as well.  
-Writing `1` to it enables this feature, and `0` disables it.
+Writing `1` to it enables this feature, and `0` disables it.  
 
 **uclamp.boosted**<sup>[3]</sup> is similar to SchedTune's **.boost** knob, where it specifies which tasks to boost.  
-Writing `1` to it enables this feature, and `0` disables it.
+Writing `1` to it enables this feature, and `0` disables it.  
 
 ## Notes:  
 **[1]**  
